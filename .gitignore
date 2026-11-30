@@ -1,0 +1,41 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Compiled files
+*.o
+*.a
+*.so
+*.out
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and runtime data
+logs/
+*.log
+*.pcap
+*.pcapng
+core
+core.*
+
+# Private vendor materials
+private/
+vendor/
+docs/protocol_audit.md
+docs/architecture_audit.md
+docs/communication_protocol.md
+
+# Local configuration
+.env
+configs/local.yaml
+
+# OS files
+.DS_Store
