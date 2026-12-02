@@ -22,3 +22,12 @@ add_executable(
     binary_basics
     examples/binary_basics.cpp
 )
+
+add_executable(
+    memory_layout
+    examples/memory_layout.cpp)
+
+add_executable(
+    float_encoding
+    examples/float_encoding.cpp
+)
