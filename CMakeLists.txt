@@ -22,3 +22,42 @@ add_executable(
     binary_basics
     examples/binary_basics.cpp
 )
+
+add_executable(
+    memory_layout
+    examples/memory_layout.cpp)
+
+add_executable(
+    float_encoding
+    examples/float_encoding.cpp
+)
+
+add_library(gateway_protocol STATIC
+   src/protocol.cpp
+)
+
+target_include_directories(gateway_protocol PUBLIC
+    ${PROJECT_SOURCE_DIR}/include
+)
+add_executable(
+    encoder_demo
+    examples/encoder_demo.cpp
+)
+
+target_link_libraries(encoder_demo PRIVATE gateway_protocol)
+
+if(BUILD_TESTING)
+    add_executable(
+        test_protocol
+        tests/test_protocol.cpp
+    )
+
+    target_link_libraries(test_protocol PRIVATE
+        gateway_protocol
+        GTest::gtest_main
+    )
+    include(GoogleTest)
+
+    gtest_discover_tests(test_protocol)
+
+endif()
